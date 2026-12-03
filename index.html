@@ -7,61 +7,164 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--green:#176b45;--dark:#153c2c;--light:#f4f8f3;--orange:#f5a623}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'DM Sans',sans-serif;color:#23352c;background:#fff}
-button,input{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
+button,input{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
 header{display:flex;justify-content:space-between;align-items:center;padding:17px 7%;background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 15px #0000000b;gap:20px}
-.logo{font-family:Outfit,sans-serif;font-size:25px;font-weight:800;color:var(--green);white-space:nowrap}.logo span{color:var(--orange)}
-nav{display:flex;gap:25px}nav a{text-decoration:none;color:#35473d;font-weight:600;font-size:14px}nav a:hover{color:var(--green)}
+.logo{font-family:Outfit,sans-serif;font-size:25px;font-weight:800;color:var(--green);white-space:nowrap}
+.logo span{color:var(--orange)}
+nav{display:flex;gap:25px}
+nav a{text-decoration:none;color:#35473d;font-weight:600;font-size:14px}
+nav a:hover{color:var(--green)}
 .cart-btn,.primary-btn{background:var(--green);color:#fff;border:0;border-radius:9px;padding:12px 18px;font-weight:700}
+
 .hero{padding:75px 8%;background:linear-gradient(115deg,#e8f5e9,#f5f9e9);display:flex;align-items:center;justify-content:space-between;gap:35px;min-height:390px}
-.hero-content{max-width:570px}.tag{display:inline-block;background:#d5ebd8;color:var(--green);padding:8px 14px;border-radius:30px;font-size:12px;font-weight:800;margin-bottom:20px}
-.hero h1{font-family:Outfit,sans-serif;font-size:clamp(38px,5vw,62px);line-height:1.08;color:var(--dark);margin-bottom:18px}.hero h1 span{color:var(--green)}
-.hero p{color:#617268;line-height:1.8;margin-bottom:25px}.primary-btn{text-decoration:none;display:inline-block;padding:14px 23px}
+.hero-content{max-width:570px}
+.tag{display:inline-block;background:#d5ebd8;color:var(--green);padding:8px 14px;border-radius:30px;font-size:12px;font-weight:800;margin-bottom:20px}
+.hero h1{font-family:Outfit,sans-serif;font-size:clamp(38px,5vw,62px);line-height:1.08;color:var(--dark);margin-bottom:18px}
+.hero h1 span{color:var(--green)}
+.hero p{color:#617268;line-height:1.8;margin-bottom:25px}
+.primary-btn{text-decoration:none;display:inline-block;padding:14px 23px}
 .hero-art{width:280px;height:280px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 20px 50px #176b4515;flex-shrink:0}
 .hero-art img{width:100%;height:100%;object-fit:cover}
+
 .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:28px 8%;background:#fff}
-.benefit{text-align:center;padding:18px;background:var(--light);border-radius:12px}.benefit .emoji{font-size:25px}.benefit b{display:block;margin:7px 0}.benefit span{font-size:13px;color:#718077}
-section{padding:65px 8%}.section-title{text-align:center;margin-bottom:32px}.section-title h2{font-family:Outfit,sans-serif;font-size:32px;color:var(--dark)}.section-title p{color:#78877d;margin-top:9px}
+.benefit{text-align:center;padding:18px;background:var(--light);border-radius:12px}
+.benefit .emoji{font-size:25px}
+.benefit b{display:block;margin:7px 0}
+.benefit span{font-size:13px;color:#718077}
+
+section{padding:65px 8%}
+.section-title{text-align:center;margin-bottom:32px}
+.section-title h2{font-family:Outfit,sans-serif;font-size:32px;color:var(--dark)}
+.section-title p{color:#78877d;margin-top:9px}
+
 .categories{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:25px}
 .category{padding:10px 19px;border:1px solid #dce7df;background:#fff;border-radius:30px;color:#40554a;font-weight:600}
 .category.active,.category:hover{background:var(--green);color:#fff;border-color:var(--green)}
-.search-box{display:block;width:min(450px,100%);margin:0 auto 30px;padding:14px 18px;border:1px solid #dce7df;border-radius:10px;outline:none}.search-box:focus{border-color:var(--green)}
+.search-box{display:block;width:min(450px,100%);margin:0 auto 30px;padding:14px 18px;border:1px solid #dce7df;border-radius:10px;outline:none}
+.search-box:focus{border-color:var(--green)}
+
 .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .product{border:1px solid #e8eee9;border-radius:15px;padding:13px;transition:.2s;overflow:hidden}
 .product:hover{transform:translateY(-5px);box-shadow:0 12px 30px #0000000c}
 .product-image{height:175px;border-radius:11px;overflow:hidden;background:var(--light);margin-bottom:13px}
-.product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.product:hover .product-image img{transform:scale(1.05)}
-.product small{color:#839087}.product h3{margin:7px 0;font-size:16px}.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
-.price{color:var(--green);font-weight:800}.add-btn{background:#e5f2e8;border:0;color:var(--green);padding:9px 12px;border-radius:8px;font-weight:800;white-space:nowrap}.add-btn:hover{background:var(--green);color:#fff}
+.product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.product:hover .product-image img{transform:scale(1.05)}
+.product small{color:#839087}
+.product h3{margin:7px 0;font-size:16px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.price{color:var(--green);font-weight:800}
+.add-btn{background:#e5f2e8;border:0;color:var(--green);padding:9px 12px;border-radius:8px;font-weight:800;white-space:nowrap}
+.add-btn:hover{background:var(--green);color:#fff}
 .empty{grid-column:1/-1;text-align:center;padding:40px;color:#78877d}
-.offer{background:var(--dark);color:#fff;border-radius:20px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:20px}.offer h2{font-family:Outfit;font-size:30px}.offer p{color:#d2e1d7;margin-top:10px}.offer strong{color:#ffd27c}
-.about{background:var(--light);text-align:center}.about p{max-width:680px;margin:15px auto;color:#637268;line-height:1.8}
-.contact{text-align:center}.contact p{color:#758278;margin:12px}.contact a{color:var(--green);font-weight:700}
+
+.offer{background:var(--dark);color:#fff;border-radius:20px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.offer h2{font-family:Outfit;font-size:30px}
+.offer p{color:#d2e1d7;margin-top:10px}
+.offer strong{color:#ffd27c}
+.about{background:var(--light);text-align:center}
+.about p{max-width:680px;margin:15px auto;color:#637268;line-height:1.8}
+.contact{text-align:center}
+.contact p{color:#758278;margin:12px}
+.contact a{color:var(--green);font-weight:700}
 footer{background:#102e21;color:#d8e5dc;text-align:center;padding:25px 8%;font-size:13px}
+
+/* CART */
 .cart-panel{position:fixed;right:20px;top:78px;width:min(360px,calc(100vw - 40px));max-height:70vh;overflow:auto;background:#fff;border:1px solid #e3ebe5;border-radius:15px;box-shadow:0 15px 45px #0002;padding:20px;z-index:20;display:none}
-.cart-panel.open{display:block}.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.cart-head button{border:0;background:none;font-size:22px}
-.cart-line{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf1ee;font-size:14px}.cart-total{display:flex;justify-content:space-between;font-weight:800;margin:17px 0}
+.cart-panel.open{display:block}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.cart-head button{border:0;background:none;font-size:22px}
+.cart-line{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf1ee;font-size:14px;align-items:center}
+.cart-total{display:flex;justify-content:space-between;font-weight:800;margin:17px 0}
 .cart-note{font-size:12px;color:#78877d;line-height:1.5}
-.cart-line{align-items:center}.cart-product{flex:1}.cart-controls{display:flex;align-items:center;gap:7px}.qty-btn,.remove-btn{border:1px solid #dce7df;background:#fff;color:var(--green);border-radius:6px;width:27px;height:27px;font-weight:800}.remove-btn{color:#b42318;border-color:#f1d4d1;width:auto;padding:0 7px;font-size:12px}
-.checkout-btn{width:100%;padding:13px;background:var(--orange);color:var(--dark);border:0;border-radius:9px;font-weight:800;margin:5px 0 12px}.checkout-overlay{position:fixed;inset:0;background:#102e2180;display:none;align-items:center;justify-content:center;padding:18px;z-index:40}.checkout-overlay.open{display:flex}.checkout-modal{background:#fff;width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:25px;box-shadow:0 20px 70px #0003}.checkout-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.checkout-top h2{font-family:Outfit;color:var(--dark)}.checkout-close{border:0;background:#f1f5f1;border-radius:50%;width:34px;height:34px;font-size:22px}.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700;color:#40554a}.field input,.field textarea{width:100%;padding:12px;border:1px solid #dce7df;border-radius:9px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--green)}.field textarea{resize:vertical;min-height:82px}.choice-row{display:flex;gap:12px;flex-wrap:wrap}.choice{display:flex;align-items:center;gap:7px;padding:11px 13px;border:1px solid #dce7df;border-radius:9px;font-size:14px}.checkout-summary{background:var(--light);padding:15px;border-radius:12px;margin:8px 0 16px}.checkout-summary h3{font-size:15px;margin-bottom:8px}.summary-line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}.summary-total{border-top:1px solid #dce7df;margin-top:8px;padding-top:10px;font-weight:800}.place-order{width:100%;padding:14px;background:var(--green);color:#fff;border:0;border-radius:9px;font-weight:800}.demo-disclaimer{font-size:11px;color:#78877d;line-height:1.5;margin-top:10px}.confirmation{text-align:center;padding:18px 5px}.success-mark{width:58px;height:58px;border-radius:50%;background:#e5f2e8;color:var(--green);display:grid;place-items:center;font-size:30px;margin:0 auto 14px}.confirmation h2{font-family:Outfit;color:var(--dark);margin-bottom:8px}.confirmation p{color:#65746a;line-height:1.6;margin:7px 0}.confirmation .order-code{font-weight:800;color:var(--green);font-size:18px;margin:12px 0}.confirmation-actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}.secondary-btn{border:1px solid #dce7df;background:#fff;color:var(--green);padding:11px 16px;border-radius:9px;font-weight:700}
-@media(max-width:600px){.checkout-modal{padding:18px}.checkout-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cart-panel{right:10px;top:75px;width:calc(100vw - 20px)}}
+.cart-product{flex:1}
+.cart-controls{display:flex;align-items:center;gap:7px}
+.qty-btn,.remove-btn{border:1px solid #dce7df;background:#fff;color:var(--green);border-radius:6px;width:27px;height:27px;font-weight:800}
+.remove-btn{color:#b42318;border-color:#f1d4d1;width:auto;padding:0 7px;font-size:12px}
+.checkout-btn{width:100%;padding:13px;background:var(--orange);color:var(--dark);border:0;border-radius:9px;font-weight:800;margin:5px 0 12px}
+
+/* CHECKOUT */
+.checkout-overlay{position:fixed;inset:0;background:#102e2180;display:none;align-items:center;justify-content:center;padding:18px;z-index:40}
+.checkout-overlay.open{display:flex}
+.checkout-modal{background:#fff;width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:25px;box-shadow:0 20px 70px #0003}
+.checkout-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.checkout-top h2{font-family:Outfit;color:var(--dark)}
+.checkout-close{border:0;background:#f1f5f1;border-radius:50%;width:34px;height:34px;font-size:22px}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:700;color:#40554a}
+.field input,.field textarea{width:100%;padding:12px;border:1px solid #dce7df;border-radius:9px;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--green)}
+.field textarea{resize:vertical;min-height:82px}
+.choice-row{display:flex;gap:12px;flex-wrap:wrap}
+.choice{display:flex;align-items:center;gap:7px;padding:11px 13px;border:1px solid #dce7df;border-radius:9px;font-size:14px}
+.checkout-summary{background:var(--light);padding:15px;border-radius:12px;margin:8px 0 16px}
+.checkout-summary h3{font-size:15px;margin-bottom:8px}
+.summary-line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}
+.summary-total{border-top:1px solid #dce7df;margin-top:8px;padding-top:10px;font-weight:800}
+.place-order{width:100%;padding:14px;background:var(--green);color:#fff;border:0;border-radius:9px;font-weight:800}
+.demo-disclaimer{font-size:11px;color:#78877d;line-height:1.5;margin-top:10px}
+.confirmation{text-align:center;padding:18px 5px}
+.success-mark{width:58px;height:58px;border-radius:50%;background:#e5f2e8;color:var(--green);display:grid;place-items:center;font-size:30px;margin:0 auto 14px}
+.confirmation h2{font-family:Outfit;color:var(--dark);margin-bottom:8px}
+.confirmation p{color:#65746a;line-height:1.6;margin:7px 0}
+.confirmation .order-code{font-weight:800;color:var(--green);font-size:18px;margin:12px 0}
+.confirmation-actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.secondary-btn{border:1px solid #dce7df;background:#fff;color:var(--green);padding:11px 16px;border-radius:9px;font-weight:700}
+
+@media(max-width:600px){
+.checkout-modal{padding:18px}
+.checkout-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.cart-panel{right:10px;top:75px;width:calc(100vw - 20px)}
+}
 @media(max-width:950px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){header{padding:14px 5%;flex-wrap:wrap}nav{order:3;width:100%;justify-content:center;gap:18px}.hero{padding:55px 7%;flex-direction:column;text-align:center}.hero-art{width:210px;height:210px}.benefits{padding:20px 5%;grid-template-columns:1fr}.products{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:48px 5%}.offer{padding:28px;flex-direction:column;text-align:center}}
-@media(max-width:420px){.products{gap:11px}.product{padding:9px}.product-image{height:130px}.product h3{font-size:14px}.price{font-size:14px}.add-btn{padding:8px;font-size:12px}.section-title h2{font-size:27px}}
+@media(max-width:700px){
+header{padding:14px 5%;flex-wrap:wrap}
+nav{order:3;width:100%;justify-content:center;gap:18px}
+.hero{padding:55px 7%;flex-direction:column;text-align:center}
+.hero-art{width:210px;height:210px}
+.benefits{padding:20px 5%;grid-template-columns:1fr}
+.products{grid-template-columns:repeat(2,minmax(0,1fr))}
+section{padding:48px 5%}
+.offer{padding:28px;flex-direction:column;text-align:center}
+}
+@media(max-width:420px){
+.products{gap:11px}
+.product{padding:9px}
+.product-image{height:130px}
+.product h3{font-size:14px}
+.price{font-size:14px}
+.add-btn{padding:8px;font-size:12px}
+.section-title h2{font-size:27px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <a class="logo" href="#" style="text-decoration:none">JAY <span>SUPERMARKET</span></a>
-  <nav><a href="#home">Home</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
   <button class="cart-btn" id="cartToggle">Cart (<span id="cartCount">0</span>)</button>
 </header>
 
 <main>
+
 <section class="hero" id="home">
   <div class="hero-content">
     <span class="tag">FRESHNESS DELIVERED DAILY</span>
@@ -69,7 +172,9 @@ footer{background:#102e21;color:#d8e5dc;text-align:center;padding:25px 8%;font-s
     <p>Fresh fruits, vegetables, groceries and household essentials at everyday prices. Shop conveniently at Jay Supermarket.</p>
     <a class="primary-btn" href="#products">Explore Products</a>
   </div>
-  <div class="hero-art"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=85" alt="Fresh vegetables and produce"></div>
+  <div class="hero-art">
+    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=85" alt="Fresh vegetables and produce">
+  </div>
 </section>
 
 <div class="benefits">
@@ -79,7 +184,11 @@ footer{background:#102e21;color:#d8e5dc;text-align:center;padding:25px 8%;font-s
 </div>
 
 <section id="products">
-  <div class="section-title"><h2>Our Products</h2><p>Explore everyday essentials and fresh favourites</p></div>
+  <div class="section-title">
+    <h2>Our Products</h2>
+    <p>Explore everyday essentials and fresh favourites</p>
+  </div>
+
   <div class="categories" id="categories">
     <button class="category active" data-category="All">All Products</button>
     <button class="category" data-category="Fruits">Fruits</button>
@@ -90,13 +199,17 @@ footer{background:#102e21;color:#d8e5dc;text-align:center;padding:25px 8%;font-s
     <button class="category" data-category="Beverages">Beverages</button>
     <button class="category" data-category="Household">Household</button>
   </div>
+
   <input class="search-box" id="searchInput" type="search" placeholder="Search for products...">
   <div class="products" id="productGrid"></div>
 </section>
 
 <section>
   <div class="offer">
-    <div><h2>Good food. Great everyday value.</h2><p>Drop by Jay Supermarket for your daily shopping needs.</p></div>
+    <div>
+      <h2>Good food. Great everyday value.</h2>
+      <p>Drop by Jay Supermarket for your daily shopping needs.</p>
+    </div>
     <a class="primary-btn" href="#products" style="background:#f5a623;color:#153c2c">Shop Products</a>
   </div>
 </section>
@@ -107,175 +220,469 @@ footer{background:#102e21;color:#d8e5dc;text-align:center;padding:25px 8%;font-s
 </section>
 
 <section class="contact" id="contact">
-  <div class="section-title"><h2>Visit Us</h2><p>We look forward to seeing you!</p></div>
+  <div class="section-title">
+    <h2>Visit Us</h2>
+    <p>We look forward to seeing you!</p>
+  </div>
   <p><strong>Jay Supermarket</strong></p>
   <p>Sriperumbudur, Tamil Nadu</p>
   <p>Opening Hours: <strong>Every day, 8:00 AM – 9:00 PM</strong></p>
 </section>
+
 </main>
 
+<!-- CART PANEL -->
 <div class="cart-panel" id="cartPanel">
-  <div class="cart-head"><h3>Your Cart</h3><button id="closeCart" aria-label="Close cart">&times;</button></div>
-  <div id="cartItems"><p class="cart-note">Your cart is empty. Add products to get started.</p></div>
-  <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button id="closeCart" aria-label="Close cart">&times;</button>
+  </div>
+  <div id="cartItems">
+    <p class="cart-note">Your cart is empty. Add products to get started.</p>
+  </div>
+  <div class="cart-total">
+    <span>Total</span>
+    <span id="cartTotal">₹0</span>
+  </div>
   <button class="checkout-btn" id="openCheckout" disabled>Proceed to Checkout</button>
   <p class="cart-note">Prices shown are illustrative and may differ from in-store prices.</p>
 </div>
 
+<!-- CHECKOUT WINDOW -->
 <div class="checkout-overlay" id="checkoutOverlay" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
   <div class="checkout-modal">
-    <div class="checkout-top"><h2 id="checkoutTitle">Checkout</h2><button class="checkout-close" id="closeCheckout" aria-label="Close checkout">&times;</button></div>
+
+    <div class="checkout-top">
+      <h2 id="checkoutTitle">Checkout</h2>
+      <button class="checkout-close" id="closeCheckout" aria-label="Close checkout">&times;</button>
+    </div>
+
     <div id="checkoutFormWrap">
       <form id="checkoutForm">
+
         <div class="checkout-grid">
-          <div class="field"><label for="customerName">Full name *</label><input id="customerName" name="customerName" autocomplete="name" required placeholder="Your name"></div>
-          <div class="field"><label for="customerPhone">Mobile number *</label><input id="customerPhone" name="customerPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required placeholder="10-digit mobile number"></div>
-          <div class="field full"><label>How would you like to receive your order? *</label><div class="choice-row"><label class="choice"><input type="radio" name="fulfilment" value="Delivery" checked> Home delivery</label><label class="choice"><input type="radio" name="fulfilment" value="Store pickup"> Store pickup</label></div></div>
-          <div class="field full" id="addressField"><label for="customerAddress">Delivery address *</label><textarea id="customerAddress" name="customerAddress" autocomplete="street-address" placeholder="House / street, area, landmark, Sriperumbudur"></textarea></div>
-          <div class="field full"><label>Payment method *</label><div class="choice-row"><label class="choice"><input type="radio" name="payment" value="Cash on Delivery" checked> Cash on Delivery</label><label class="choice"><input type="radio" name="payment" value="UPI"> UPI</label></div></div>
+
+          <div class="field">
+            <label for="customerName">Full name *</label>
+            <input id="customerName" name="customerName" autocomplete="name" required placeholder="Your name">
+          </div>
+
+          <div class="field">
+            <label for="customerPhone">Mobile number *</label>
+            <input id="customerPhone" name="customerPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required placeholder="10-digit mobile number">
+          </div>
+
+          <div class="field full">
+            <label>How would you like to receive your order? *</label>
+            <div class="choice-row">
+              <label class="choice">
+                <input type="radio" name="fulfilment" value="Delivery" checked>
+                Home delivery
+              </label>
+              <label class="choice">
+                <input type="radio" name="fulfilment" value="Store pickup">
+                Store pickup
+              </label>
+            </div>
+          </div>
+
+          <div class="field full" id="addressField">
+            <label for="customerAddress">Delivery address *</label>
+            <textarea id="customerAddress" name="customerAddress" autocomplete="street-address" placeholder="House / street, area, landmark, Sriperumbudur"></textarea>
+          </div>
+
+          <div class="field full">
+            <label>Payment method *</label>
+            <div class="choice-row">
+              <label class="choice">
+                <input type="radio" name="payment" value="Cash on Delivery" checked>
+                Cash on Delivery
+              </label>
+              <label class="choice">
+                <input type="radio" name="payment" value="UPI">
+                UPI
+              </label>
+            </div>
+          </div>
+
         </div>
-        <div class="checkout-summary"><h3>Order summary</h3><div id="checkoutSummary"></div><div class="summary-line summary-total"><span>Total</span><span id="checkoutTotal">₹0</span></div></div>
+
+        <div class="checkout-summary">
+          <h3>Order summary</h3>
+          <div id="checkoutSummary"></div>
+          <div class="summary-line summary-total">
+            <span>Total</span>
+            <span id="checkoutTotal">₹0</span>
+          </div>
+        </div>
+
         <button class="place-order" type="submit">Place Order</button>
-        <p class="demo-disclaimer">Demo checkout only: this creates an on-screen order confirmation. No online payment is processed and the order is not automatically sent to the supermarket. UPI can be arranged directly with the store.</p>
+
+        <p class="demo-disclaimer">
+          Demo checkout only: this creates an on-screen order confirmation.
+          No online payment is processed and the order is not automatically sent to the supermarket.
+          UPI can be arranged directly with the store.
+        </p>
+
       </form>
     </div>
+
     <div id="orderConfirmation" hidden></div>
+
   </div>
 </div>
 
 <footer>© 2026 Jay Supermarket. All rights reserved.</footer>
 
 <script>
+
 const products = [
-  {id:1,name:"Fresh Apples",category:"Fruits",unit:"1 kg",price:180,image:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80"},
-  {id:2,name:"Banana",category:"Fruits",unit:"1 dozen",price:60,image:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80"},
-  {id:3,name:"Fresh Oranges",category:"Fruits",unit:"1 kg",price:100,image:"https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=80"},
-  {id:4,name:"Green Grapes",category:"Fruits",unit:"500 g",price:75,image:"https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80"},
-  {id:5,name:"Tomatoes",category:"Vegetables",unit:"1 kg",price:40,image:"https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=600&q=80"},
-  {id:6,name:"Potatoes",category:"Vegetables",unit:"1 kg",price:35,image:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80"},
-  {id:7,name:"Onions",category:"Vegetables",unit:"1 kg",price:45,image:"https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80"},
-  {id:8,name:"Fresh Carrots",category:"Vegetables",unit:"500 g",price:30,image:"https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=600&q=80"},
-  {id:9,name:"Full Cream Milk",category:"Dairy",unit:"1 litre",price:68,image:"https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80"},
-  {id:10,name:"Fresh Curd",category:"Dairy",unit:"500 g",price:38,image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80"},
-  {id:11,name:"Farm Eggs",category:"Dairy",unit:"6 pieces",price:48,image:"https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=600&q=80"},
-  {id:12,name:"Butter",category:"Dairy",unit:"100 g",price:58,image:"https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=600&q=80"},
-  {id:13,name:"Basmati Rice",category:"Grocery",unit:"1 kg",price:115,image:"https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"},
-  {id:14,name:"Toor Dal",category:"Grocery",unit:"1 kg",price:145,image:"https://images.unsplash.com/photo-1515543904379-3d757f?auto=format&fit=crop&w=600&q=80"},
-  {id:15,name:"Wheat Flour",category:"Grocery",unit:"1 kg",price:48,image:"https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=600&q=80"},
-  {id:16,name:"Cooking Oil",category:"Grocery",unit:"1 litre",price:155,image:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80"},
-  {id:17,name:"Potato Chips",category:"Snacks",unit:"Pack",price:20,image:"https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=600&q=80"},
-  {id:18,name:"Chocolate Cookies",category:"Snacks",unit:"Pack",price:35,image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80"},
-  {id:19,name:"Mixed Biscuits",category:"Snacks",unit:"Pack",price:30,image:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80"},
-  {id:20,name:"Roasted Peanuts",category:"Snacks",unit:"200 g",price:45,image:"https://images.unsplash.com/photo-1567892737950-30c4db37cd89?auto=format&fit=crop&w=600&q=80"},
-  {id:21,name:"Orange Juice",category:"Beverages",unit:"1 litre",price:95,image:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=600&q=80"},
-  {id:22,name:"Mineral Water",category:"Beverages",unit:"1 litre",price:20,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80"},
-  {id:23,name:"Green Tea",category:"Beverages",unit:"25 bags",price:120,image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80"},
-  {id:24,name:"Ground Coffee",category:"Beverages",unit:"100 g",price:110,image:"https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=600&q=80"},
-  {id:25,name:"Dishwash Liquid",category:"Household",unit:"500 ml",price:85,image:"https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=600&q=80"},
-  {id:26,name:"Laundry Detergent",category:"Household",unit:"1 kg",price:125,image:"https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=600&q=80"},
-  {id:27,name:"Tissue Roll",category:"Household",unit:"Pack",price:65,image:"https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=600&q=80"},
-  {id:28,name:"Hand Wash",category:"Household",unit:"250 ml",price:75,image:"https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"}
+
+{id:1,name:"Fresh Apples",category:"Fruits",unit:"1 kg",price:180,image:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80"},
+{id:2,name:"Banana",category:"Fruits",unit:"1 dozen",price:60,image:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80"},
+{id:3,name:"Fresh Oranges",category:"Fruits",unit:"1 kg",price:100,image:"https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=80"},
+{id:4,name:"Green Grapes",category:"Fruits",unit:"500 g",price:75,image:"https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80"},
+
+{id:5,name:"Tomatoes",category:"Vegetables",unit:"1 kg",price:40,image:"https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=600&q=80"},
+{id:6,name:"Potatoes",category:"Vegetables",unit:"1 kg",price:35,image:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80"},
+{id:7,name:"Onions",category:"Vegetables",unit:"1 kg",price:45,image:"https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80"},
+{id:8,name:"Fresh Carrots",category:"Vegetables",unit:"500 g",price:30,image:"https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=600&q=80"},
+
+{id:9,name:"Full Cream Milk",category:"Dairy",unit:"1 litre",price:68,image:"https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80"},
+{id:10,name:"Fresh Curd",category:"Dairy",unit:"500 g",price:38,image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80"},
+{id:11,name:"Farm Eggs",category:"Dairy",unit:"6 pieces",price:48,image:"https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=600&q=80"},
+{id:12,name:"Butter",category:"Dairy",unit:"100 g",price:58,image:"https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=600&q=80"},
+
+{id:13,name:"Basmati Rice",category:"Grocery",unit:"1 kg",price:115,image:"https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"},
+{id:14,name:"Toor Dal",category:"Grocery",unit:"1 kg",price:145,image:"https://images.unsplash.com/photo-1515543904379-3d757f?auto=format&fit=crop&w=600&q=80"},
+{id:15,name:"Wheat Flour",category:"Grocery",unit:"1 kg",price:48,image:"https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=600&q=80"},
+{id:16,name:"Cooking Oil",category:"Grocery",unit:"1 litre",price:155,image:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80"},
+
+{id:17,name:"Potato Chips",category:"Snacks",unit:"Pack",price:20,image:"https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=600&q=80"},
+{id:18,name:"Chocolate Cookies",category:"Snacks",unit:"Pack",price:35,image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80"},
+{id:19,name:"Mixed Biscuits",category:"Snacks",unit:"Pack",price:30,image:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80"},
+{id:20,name:"Roasted Peanuts",category:"Snacks",unit:"200 g",price:45,image:"https://images.unsplash.com/photo-1567892737950-30c4db37cd89?auto=format&fit=crop&w=600&q=80"},
+
+{id:21,name:"Orange Juice",category:"Beverages",unit:"1 litre",price:95,image:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=600&q=80"},
+{id:22,name:"Mineral Water",category:"Beverages",unit:"1 litre",price:20,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80"},
+{id:23,name:"Green Tea",category:"Beverages",unit:"25 bags",price:120,image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80"},
+{id:24,name:"Ground Coffee",category:"Beverages",unit:"100 g",price:110,image:"https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=600&q=80"},
+
+{id:25,name:"Dishwash Liquid",category:"Household",unit:"500 ml",price:85,image:"https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=600&q=80"},
+{id:26,name:"Laundry Detergent",category:"Household",unit:"1 kg",price:125,image:"https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=600&q=80"},
+{id:27,name:"Tissue Roll",category:"Household",unit:"Pack",price:65,image:"https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=600&q=80"},
+{id:28,name:"Hand Wash",category:"Household",unit:"250 ml",price:75,image:"https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"}
+
 ];
 
 let activeCategory="All";
 let cart={};
+
 const grid=document.getElementById("productGrid");
 const searchInput=document.getElementById("searchInput");
 const money=value=>"₹"+value.toLocaleString("en-IN");
 const cartPanel=document.getElementById("cartPanel");
 const checkoutOverlay=document.getElementById("checkoutOverlay");
 
-function getCartEntries(){return products.filter(p=>cart[p.id]>0);}
-function getCartTotal(){return getCartEntries().reduce((sum,p)=>sum+p.price*cart[p.id],0);}
+function getCartEntries(){
+  return products.filter(p=>cart[p.id]>0);
+}
+
+function getCartTotal(){
+  return getCartEntries().reduce((sum,p)=>sum+p.price*cart[p.id],0);
+}
+
 function renderProducts(){
+
   const term=searchInput.value.trim().toLowerCase();
-  const filtered=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&
-    (p.name.toLowerCase().includes(term)||p.category.toLowerCase().includes(term)));
-  if(!filtered.length){grid.innerHTML='<div class="empty">No products found. Try another search.</div>';return;}
+
+  const filtered=products.filter(p=>
+    (activeCategory==="All"||p.category===activeCategory)&&
+    (p.name.toLowerCase().includes(term)||p.category.toLowerCase().includes(term))
+  );
+
+  if(!filtered.length){
+    grid.innerHTML='<div class="empty">No products found. Try another search.</div>';
+    return;
+  }
+
   grid.innerHTML=filtered.map(p=>`
     <article class="product">
-      <div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x400/f4f8f3/176b45?text=Jay+Supermarket'"></div>
+      <div class="product-image">
+        <img src="${p.image}" alt="${p.name}" loading="lazy"
+        onerror="this.onerror=null;this.src='https://placehold.co/600x400/f4f8f3/176b45?text=Jay+Supermarket'">
+      </div>
       <small>${p.category} · ${p.unit}</small>
       <h3>${p.name}</h3>
-      <div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add-btn" onclick="addToCart(${p.id})">+ Add</button></div>
-    </article>`).join("");
+      <div class="product-bottom">
+        <span class="price">${money(p.price)}</span>
+        <button class="add-btn" onclick="addToCart(${p.id})">+ Add</button>
+      </div>
+    </article>
+  `).join("");
+
 }
-function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();}
-function changeQuantity(id,change){cart[id]=(cart[id]||0)+change;if(cart[id]<=0)delete cart[id];updateCart();}
-function removeFromCart(id){delete cart[id];updateCart();}
+
+function addToCart(id){
+  cart[id]=(cart[id]||0)+1;
+  updateCart();
+}
+
+function changeQuantity(id,change){
+  cart[id]=(cart[id]||0)+change;
+  if(cart[id]<=0)delete cart[id];
+  updateCart();
+}
+
+function removeFromCart(id){
+  delete cart[id];
+  updateCart();
+}
+
 function updateCart(){
+
   const entries=getCartEntries();
+
   const count=Object.values(cart).reduce((a,b)=>a+b,0);
+
   document.getElementById("cartCount").textContent=count;
-  document.getElementById("cartItems").innerHTML=entries.length?entries.map(p=>`
+
+  document.getElementById("cartItems").innerHTML=entries.length?
+  entries.map(p=>`
     <div class="cart-line">
-      <div class="cart-product"><strong>${p.name}</strong><div class="cart-note">${money(p.price)} each · ${money(p.price*cart[p.id])}</div></div>
-      <div class="cart-controls"><button class="qty-btn" onclick="changeQuantity(${p.id},-1)" aria-label="Decrease ${p.name}">−</button><strong>${cart[p.id]}</strong><button class="qty-btn" onclick="changeQuantity(${p.id},1)" aria-label="Increase ${p.name}">+</button><button class="remove-btn" onclick="removeFromCart(${p.id})">Remove</button></div>
-    </div>`).join(""):'<p class="cart-note">Your cart is empty. Add products to get started.</p>';
+
+      <div class="cart-product">
+        <strong>${p.name}</strong>
+        <div class="cart-note">${money(p.price)} each · ${money(p.price*cart[p.id])}</div>
+      </div>
+
+      <div class="cart-controls">
+        <button class="qty-btn" onclick="changeQuantity(${p.id},-1)" aria-label="Decrease ${p.name}">−</button>
+        <strong>${cart[p.id]}</strong>
+        <button class="qty-btn" onclick="changeQuantity(${p.id},1)" aria-label="Increase ${p.name}">+</button>
+        <button class="remove-btn" onclick="removeFromCart(${p.id})">Remove</button>
+      </div>
+
+    </div>
+  `).join("") :
+  '<p class="cart-note">Your cart is empty. Add products to get started.</p>';
+
   document.getElementById("cartTotal").textContent=money(getCartTotal());
+
   document.getElementById("openCheckout").disabled=!entries.length;
   document.getElementById("openCheckout").style.opacity=entries.length?"1":".5";
+
 }
+
 function renderCheckoutSummary(){
+
   const entries=getCartEntries();
-  document.getElementById("checkoutSummary").innerHTML=entries.map(p=>`<div class="summary-line"><span>${p.name} × ${cart[p.id]}</span><strong>${money(p.price*cart[p.id])}</strong></div>`).join("");
+
+  document.getElementById("checkoutSummary").innerHTML=
+  entries.map(p=>`
+    <div class="summary-line">
+      <span>${p.name} × ${cart[p.id]}</span>
+      <strong>${money(p.price*cart[p.id])}</strong>
+    </div>
+  `).join("");
+
   document.getElementById("checkoutTotal").textContent=money(getCartTotal());
+
 }
+
 function openCheckout(){
+
   if(!getCartEntries().length)return;
+
   cartPanel.classList.remove("open");
+
   document.getElementById("checkoutFormWrap").hidden=false;
   document.getElementById("orderConfirmation").hidden=true;
+
   document.getElementById("checkoutForm").reset();
+
   toggleAddressField();
   renderCheckoutSummary();
+
   checkoutOverlay.classList.add("open");
+
 }
+
 function toggleAddressField(){
+
   const isDelivery=document.querySelector('input[name="fulfilment"]:checked')?.value==="Delivery";
+
   const address=document.getElementById("customerAddress");
+
   document.getElementById("addressField").hidden=!isDelivery;
   address.required=isDelivery;
+
 }
-function createOrderId(){return "JAY"+Date.now().toString().slice(-8);}
+
+function createOrderId(){
+  return "JAY"+Date.now().toString().slice(-8);
+}
+
 document.getElementById("checkoutForm").addEventListener("submit",function(event){
+
   event.preventDefault();
-  if(!getCartEntries().length){checkoutOverlay.classList.remove("open");return;}
+
+  if(!getCartEntries().length){
+    checkoutOverlay.classList.remove("open");
+    return;
+  }
+
   const name=document.getElementById("customerName").value.trim();
   const phone=document.getElementById("customerPhone").value.trim();
+
   const fulfilment=document.querySelector('input[name="fulfilment"]:checked').value;
   const payment=document.querySelector('input[name="payment"]:checked').value;
+
   const address=document.getElementById("customerAddress").value.trim();
-  if(!/^[0-9]{10}$/.test(phone)){document.getElementById("customerPhone").setCustomValidity("Enter a valid 10-digit mobile number.");document.getElementById("customerPhone").reportValidity();return;}
+
+  if(!/^[0-9]{10}$/.test(phone)){
+    document.getElementById("customerPhone").setCustomValidity("Enter a valid 10-digit mobile number.");
+    document.getElementById("customerPhone").reportValidity();
+    return;
+  }
+
   document.getElementById("customerPhone").setCustomValidity("");
+
   const orderId=createOrderId();
-  const orderLines=getCartEntries().map(p=>`<div class="summary-line"><span>${p.name} × ${cart[p.id]}</span><strong>${money(p.price*cart[p.id])}</strong></div>`).join("");
+
+  const orderLines=getCartEntries().map(p=>`
+    <div class="summary-line">
+      <span>${p.name} × ${cart[p.id]}</span>
+      <strong>${money(p.price*cart[p.id])}</strong>
+    </div>
+  `).join("");
+
   const total=money(getCartTotal());
-  const paymentMessage=payment==="UPI"?"UPI payment has not been collected online. Please arrange UPI payment directly with the store.":"Please pay in cash when your order is delivered or collected.";
+
+  const paymentMessage=payment==="UPI"
+    ?"UPI payment has not been collected online. Please arrange UPI payment directly with the store."
+    :"Please pay in cash when your order is delivered or collected.";
+
   const confirmation=document.getElementById("orderConfirmation");
-  confirmation.innerHTML=`<div class="confirmation"><div class="success-mark">✓</div><h2>Order placed!</h2><p>Thank you, <strong>${escapeHTML(name)}</strong>. Your demo order has been created.</p><div class="order-code">${orderId}</div><div class="checkout-summary" style="text-align:left"><h3>Order details</h3>${orderLines}<div class="summary-line summary-total"><span>Total</span><span>${total}</span></div></div><p><strong>Mobile:</strong> ${escapeHTML(phone)}</p><p><strong>Fulfilment:</strong> ${fulfilment}</p>${fulfilment==="Delivery"?`<p><strong>Address:</strong> ${escapeHTML(address)}</p>`:""}<p><strong>Payment:</strong> ${payment}</p><p>${paymentMessage}</p><p class="demo-disclaimer">This is a website demo confirmation. The supermarket has not received this order automatically.</p><div class="confirmation-actions"><button class="secondary-btn" onclick="window.print()">Print order</button><button class="place-order" style="width:auto" onclick="finishOrder()">Continue shopping</button></div></div>`;
+
+  confirmation.innerHTML=`
+    <div class="confirmation">
+
+      <div class="success-mark">✓</div>
+
+      <h2>Order placed!</h2>
+
+      <p>Thank you, <strong>${escapeHTML(name)}</strong>. Your demo order has been created.</p>
+
+      <div class="order-code">${orderId}</div>
+
+      <div class="checkout-summary" style="text-align:left">
+        <h3>Order details</h3>
+        ${orderLines}
+        <div class="summary-line summary-total">
+          <span>Total</span>
+          <span>${total}</span>
+        </div>
+      </div>
+
+      <p><strong>Mobile:</strong> ${escapeHTML(phone)}</p>
+      <p><strong>Fulfilment:</strong> ${fulfilment}</p>
+
+      ${fulfilment==="Delivery"?`<p><strong>Address:</strong> ${escapeHTML(address)}</p>`:""}
+
+      <p><strong>Payment:</strong> ${payment}</p>
+      <p>${paymentMessage}</p>
+
+      <p class="demo-disclaimer">
+        This is a website demo confirmation. The supermarket has not received this order automatically.
+      </p>
+
+      <div class="confirmation-actions">
+        <button class="secondary-btn" onclick="window.print()">Print order</button>
+        <button class="place-order" style="width:auto" onclick="finishOrder()">Continue shopping</button>
+      </div>
+
+    </div>
+  `;
+
   document.getElementById("checkoutFormWrap").hidden=true;
   confirmation.hidden=false;
-  cart={};updateCart();
+
+  cart={};
+  updateCart();
+
 });
-function escapeHTML(value){return value.replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
-function finishOrder(){checkoutOverlay.classList.remove("open");document.getElementById("checkoutForm").reset();document.getElementById("checkoutFormWrap").hidden=false;document.getElementById("orderConfirmation").hidden=true;}
+
+function escapeHTML(value){
+  return value.replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function finishOrder(){
+
+  checkoutOverlay.classList.remove("open");
+
+  document.getElementById("checkoutForm").reset();
+
+  document.getElementById("checkoutFormWrap").hidden=false;
+  document.getElementById("orderConfirmation").hidden=true;
+
+}
+
 document.getElementById("categories").addEventListener("click",e=>{
-  const btn=e.target.closest("button[data-category]");if(!btn)return;
+
+  const btn=e.target.closest("button[data-category]");
+
+  if(!btn)return;
+
   activeCategory=btn.dataset.category;
-  document.querySelectorAll(".category").forEach(b=>b.classList.toggle("active",b===btn));
+
+  document.querySelectorAll(".category").forEach(b=>
+    b.classList.toggle("active",b===btn)
+  );
+
   renderProducts();
+
 });
+
 searchInput.addEventListener("input",renderProducts);
-document.getElementById("cartToggle").addEventListener("click",()=>cartPanel.classList.toggle("open"));
-document.getElementById("closeCart").addEventListener("click",()=>cartPanel.classList.remove("open"));
+
+document.getElementById("cartToggle").addEventListener("click",()=>
+  cartPanel.classList.toggle("open")
+);
+
+document.getElementById("closeCart").addEventListener("click",()=>
+  cartPanel.classList.remove("open")
+);
+
 document.getElementById("openCheckout").addEventListener("click",openCheckout);
-document.getElementById("closeCheckout").addEventListener("click",()=>checkoutOverlay.classList.remove("open"));
-checkoutOverlay.addEventListener("click",event=>{if(event.target===checkoutOverlay)checkoutOverlay.classList.remove("open");});
-document.querySelectorAll('input[name="fulfilment"]').forEach(input=>input.addEventListener("change",toggleAddressField));
-document.getElementById("customerPhone").addEventListener("input",function(){this.setCustomValidity("");});
+
+document.getElementById("closeCheckout").addEventListener("click",()=>
+  checkoutOverlay.classList.remove("open")
+);
+
+checkoutOverlay.addEventListener("click",event=>{
+  if(event.target===checkoutOverlay){
+    checkoutOverlay.classList.remove("open");
+  }
+});
+
+document.querySelectorAll('input[name="fulfilment"]').forEach(input=>
+  input.addEventListener("change",toggleAddressField)
+);
+
+document.getElementById("customerPhone").addEventListener("input",function(){
+  this.setCustomValidity("");
+});
+
 renderProducts();
 updateCart();
+
 </script>
 </body>
 </html>
